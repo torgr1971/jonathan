@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stranda Idrettspark</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- Hovedcontainer for toppnavigasjon med logo, lenker og menyknapp -->
+
+<!-- ---------- NAVBAR ---------- -->
+<div class="navbar">
+    <!-- Venstre del: logo/bilde for avsender (Halden kommune) -->
+    <div class="nav-left">
+        <img src= "bilder/HaldenKommune.jpg" alt="Halden kommunevåpen">
+    </div>
+
+    <!-- Midtdel: interne ankerlenker som scroller til seksjonene -->
+    <div class="nav-center">
+        <a href="#hero">Hjem</a>
+        <a href="#apparater">Apparater</a>
+        <a href="#ovelser">Øvelser</a>
+        <a href="#lenker">Lenker</a>
+        <a href="#om">Om</a>
+    </div>
+
+    <!-- Høyre del: burgerknapp som åpner/lukker dropdown -->
+    <div class="nav-right">
+        <div class="burger" onclick="toggleDropdown()">☰</div>
+        <!-- Dropdown med valg (her: dark mode-knapp) -->
+        <div class="dropdown" id="dropdown">
+            <!-- Knapp som bytter mellom lys/mørk modus -->
+            <button class="theme-toggle-btn" onclick="toggleDark()" aria-label="Bytt mellom light og dark mode">
+                <span class="theme-icon">☼ / ☾</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ---------- HERO ---------- -->
+<div class="hero" id="hero">
+    <!-- Bakgrunnsbilde i hero-området styres i CSS -->
+    <div class="hero-image"></div>
+    <!-- Informasjonskort oppå hero-bildet -->
+    <div class="hero-card">
+        <h1 data-key="title">Stranda Idrettspark</h1>
+        <p data-key="subtitle">Moderne treningsområde i Halden med gratis tilgang for alle.</p>
+    </div>
+</div>
+
+<!-- ---------- POPUP KORT ---------- -->
+<div class="popup">
+    <!-- Grid med venstre/høyre navigasjonsknapp og innhold -->
+    <div class="popup-grid">
+    <!-- Knapp for å vise forrige popup-kort -->
+    <button type="button" class="popup-nav-btn" onclick="showPreviousPopup()" aria-label="Forrige"><span class="popup-nav-icon">&lsaquo;</span></button>
+    <!-- Selve popup-innholdet som kan scrolles -->
+    <div class="popup-content">
+        <!-- Lukkeknapp for popup -->
+        <span class="close" onclick="closePopup()">&times;</span>
+       
+        
+        <!-- LAT PULLDOWN -->
+        <!-- Ett popup-kort per apparat. id brukes av JavaScript for å aktivere riktig kort -->
+        <div id="1" class="popup-card">
+            <h2 class="popup-title">Nedtrekk</h2>
+            <!-- Hovedbilde av øvelsen -->
+            <img src="bilder/LatPulldowns2.png" alt="Person som gjør nedtrekk">
+
+            <h2 class="popup-divider">Beskrivelse:</h2>
+            <p class="popup-text">
+                Sitt med lårene godt festet under putene og ta et bredt grep om stangen.
+                Trekk stangen kontrollert ned mot øvre bryst mens du klemmer skulderbladene sammen.
+                Senk rolig tilbake til start med strake armer og stabil overkropp.
+            </p>
+
+            <h2 class="popup-divider">Hovedmuskel:</h2>
+            <!-- Muskelkort med illustrasjon + navn -->
+            <div class="popup-muscle-grid">
+                <div class="grid-buffer"></div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/lats.png" alt="Illustrasjon av brede ryggmuskler (lats)">
+                    <div class="popup-muscle-label">Lats</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/upper-back.png" alt="Illustrasjon av øvre ryggmuskulatur">
+                    <div class="popup-muscle-label">Upper Back</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/bicep.png" alt="Illustrasjon av biceps">
+                    <div class="popup-muscle-label">Bicep</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/forearm.png" alt="Illustrasjon av underarmsmuskulatur">
+                    <div class="popup-muscle-label">Forearm</div>
+                </div>
+                <div class="grid-buffer"></div>
+            </div>
+        </div>
+
+        <!-- SEATED ROW -->
+        <div id="2" class="popup-card">
+            <h2 class="popup-title">Sittende Roing</h2>
+            <!-- Hovedbilde av øvelsen -->
+            <img src="bilder/SeatedRow2.png" alt="Person som gjør sittende roing">
+
+            <h2 class="popup-divider">Beskrivelse:</h2>
+            <p class="popup-text">
+                Sitt med føttene godt plantet og ryggen rett.
+                Trekk håndtaket mot magen mens du fører albuene bak
+                og klemmer skulderbladene sammen. Senk kontrollert tilbake.
+            </p>
+
+            <h2 class="popup-divider">Hovedmuskel:</h2>
+            <div class="popup-muscle-grid">
+                <div class="popup-muscle-card">
+                    <img src="bilder/upper-back.png" alt="Illustrasjon av øvre ryggmuskulatur">
+                    <div class="popup-muscle-label">Upper Back</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/lats.png" alt="Illustrasjon av brede ryggmuskler (lats)">
+                    <div class="popup-muscle-label">Lats</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/bicep.png" alt="Illustrasjon av biceps">
+                    <div class="popup-muscle-label">Bicep</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/forearm.png" alt="Illustrasjon av underarmsmuskulatur">
+                    <div class="popup-muscle-label">Forearm</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PULL-UP -->
+        <div id="3" class="popup-card">
+            <h2 class="popup-title">Kroppshevinger</h2>
+            <!-- Hovedbilde av øvelsen -->
+            <img src="bilder/Pullup2.png" alt="Person som gjør kroppshevninger">
+
+            <h2 class="popup-divider">Beskrivelse:</h2>
+            <p class="popup-text">
+                Heng fra stangen med strake armer.
+                Trekk kroppen opp til haken er over stangen,
+                og senk deg rolig ned igjen med kontroll.
+            </p>
+
+            <h2 class="popup-divider">Hovedmuskel:</h2>
+            <div class="popup-muscle-grid">
+                <div class="popup-muscle-card">
+                    <img src="bilder/lats.png" alt="Illustrasjon av brede ryggmuskler (lats)">
+                    <div class="popup-muscle-label">Lats</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/upper-back.png" alt="Illustrasjon av øvre ryggmuskulatur">
+                    <div class="popup-muscle-label">Upper Back</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/bicep.png" alt="Illustrasjon av biceps">
+                    <div class="popup-muscle-label">Bicep</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/forearm.png" alt="Illustrasjon av underarmsmuskulatur">
+                    <div class="popup-muscle-label">Forearm</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SHOULDER PRESS -->
+        <div id="4" class="popup-card">
+            <h2 class="popup-title">Skulderpress</h2>
+            <!-- Hovedbilde av øvelsen -->
+            <img src="bilder/ShoulderPress2.png" alt="Person som gjør skulderpress">
+
+            <h2 class="popup-divider">Beskrivelse:</h2>
+            <p class="popup-text">
+                Press vekten opp til armene nesten er strake,
+                og senk deretter rolig tilbake til startposisjon.
+            </p>
+
+            <h2 class="popup-divider">Hovedmuskel:</h2>
+            <div class="popup-muscle-grid">
+                <div class="popup-muscle-card">
+                    <img src="bilder/shoulder-frontal.png" alt="Illustrasjon av fremre del av skuldermuskelen">
+                    <div class="popup-muscle-label">Frontal Head</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/shoulder-lateral.png" alt="Illustrasjon av ytre del av skuldermuskelen">
+                    <div class="popup-muscle-label">Lateral Head</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/tricep.png" alt="Illustrasjon av triceps">
+                    <div class="popup-muscle-label">Tricep</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHEST PRESS -->
+        <div id="5" class="popup-card">
+            <h2 class="popup-title">Brystpress</h2>
+            <!-- Hovedbilde av øvelsen -->
+            <img src="bilder/ChestPress2.png" alt="Person som gjør brystpress">
+
+            <h2 class="popup-divider">Beskrivelse:</h2>
+            <p class="popup-text">
+                Press håndtakene frem til armene nesten er strake.
+                Senk kontrollert tilbake mens skuldrene holdes stabile.
+            </p>
+
+            <h2 class="popup-divider">Hovedmuskel:</h2>
+            <div class="popup-muscle-grid">
+                <div class="popup-muscle-card">
+                    <img src="bilder/chest.png" alt="Illustrasjon av brystmuskulatur">
+                    <div class="popup-muscle-label">Chest</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/shoulder-frontal.png" alt="Illustrasjon av fremre del av skuldermuskelen">
+                    <div class="popup-muscle-label">Frontal Head</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/tricep.png" alt="Illustrasjon av triceps">
+                    <div class="popup-muscle-label">Tricep</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEG PRESS -->
+        <div id="6" class="popup-card">
+            <h2 class="popup-title">Beinpress</h2>
+            <!-- Hovedbilde av øvelsen -->
+            <img src="bilder/LegPress2.png" alt="Person som gjør beinpress">
+
+            <h2 class="popup-divider">Beskrivelse:</h2>
+            <p class="popup-text">
+                Press plattformen bort ved å strekke bena uten å låse knærne.
+                Senk vekten rolig tilbake mens korsryggen holdes mot setet.
+            </p>
+
+            <h2 class="popup-divider">Hovedmuskler:</h2>
+            <div class="popup-muscle-grid">
+                <div class="popup-muscle-card">
+                    <img src="bilder/quads.png" alt="Illustrasjon av fremside lår (quadriceps)">
+                    <div class="popup-muscle-label">Quads</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/hamstrings.png" alt="Illustrasjon av bakside lår (hamstrings)">
+                    <div class="popup-muscle-label">Hamstrings</div>
+                </div>
+                <div class="popup-muscle-card">
+                    <img src="bilder/glutes.png" alt="Illustrasjon av setemuskulatur (gluteus)">
+                    <div class="popup-muscle-label">Glutes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Knapp for å vise neste popup-kort -->
+    <button type="button" class="popup-nav-btn" onclick="showNextPopup()" aria-label="Neste"><span class="popup-nav-icon">&rsaquo;</span></button>
+    </div>
+
+</div>
+
+<!-- ---------- APPARATER ---------- -->
+<!-- Klikkbare kort som åpner tilhørende popup-kort -->
+<section id="apparater">
+    <h2>Treningsapparater</h2>
+    <div class="grid">
+        <div class="card" onclick="showPopup('1')"><img src="bilder/LatPulldown.jpg" alt="Person som trener nedtrekk i utendørsapparat"><div class="card-content"><h3>Nedtrekk</h3></div></div>
+        <div class="card" onclick="showPopup('2')"><img src="bilder/SeatedRow.jpg" alt="Person som trener sittende roing i utendørsapparat"><div class="card-content"><h3>Sittende Roing</h3></div></div>
+        <div class="card" onclick="showPopup('3')"><img src="bilder/Pullup.jpg" alt="Person som gjør kroppshevinger i stativ"><div class="card-content"><h3>Kroppshevninger</h3></div></div>
+        <div class="card" onclick="showPopup('4')"><img src="bilder/ShoulderPress.jpg" alt="Person som gjør skulderpress i apparat"><div class="card-content"><h3>Skulderpress</h3></div></div>
+        <div class="card" onclick="showPopup('5')"><img src="bilder/ChestPress.jpg" alt="Person som gjør brystpress i apparat"><div class="card-content"><h3>Brystpress</h3></div></div>
+        <div class="card" onclick="showPopup('6')"><img src="bilder/LegPress.jpg" alt="Person som gjør beinpress i apparat"><div class="card-content"><h3>Beinpress</h3></div></div>
+    </div>
+</section>
+
+<!-- ---------- ØVELSER ---------- -->
+<!-- Videoseksjon med korte demonstrasjoner av øvelser -->
+<section id="ovelser">
+    <h2>Øvelser</h2>
+        <div class="grid">
+        <div class="card"><video controls id="Video"><source src="bilder/LatPulldownVideo.mp4" type="video/mp4"></video><div class="card-content"><h3>Nedtrekk</h3></div></div>
+        <div class="card"><video controls id="Video"><source src="bilder/SeatedRowVideo.mp4" type="video/mp4"></video><div class="card-content"><h3>Sittende Roing</h3></div></div>
+        <div class="card"><video controls id="Video"><source src="bilder/ChestPressVideo.mp4" type="video/mp4"></video><div class="card-content"><h3>Brystpress</h3></div></div>
+        <div class="card"><video controls id="Video"><source src="bilder/LegPressVideo.mp4" type="video/mp4"></video><div class="card-content"><h3>Beinpress</h3></div></div>
+    </div>
+</section>
+
+<!-- ---------- LENKER ---------- -->
+<!-- Eksterne kilder for mer informasjon -->
+<section id="lenker">
+    <h2>Lenker</h2>
+    <p><a target="_blank" href="https://www.halden.kommune.no">Halden kommune</a></p>
+    <br>
+    <p><a target="_blank" href="https://www.halden.kommune.no/aktuelt/stranda-trimpark-er-na-apen-for-alle.24203.aspx">Halden kommune | Stranda trimpark</a></p>
+    <br>
+    <p><a target="_blank" href="https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/treningsparker/stranda-trimpark/">Halden Trimpark</a></p>
+    <br>
+    <p><a target="_blank" href="https://www.kompan.com/nb/no/inspirasjon/customer-cases/stranda-trimpark-halden">Kompani - Stranda Trimpark</a></p>
+    <br>
+    <p><a target="_blank" href="https://www.matprat.no/artikler/ernaring/kosthold-og-trening/">Matprat - Trening og Kosthold</a></p>
+    <br>
+    <p><a target="_blank" href="https://nhi.no/kosthold/ernaring/rad-om-kosthold-og-trening">NHI - Råd om kosthold og trening</a></p>
+</section>
+
+<!-- ---------- OM ---------- -->
+<!-- Kort beskrivelse av området -->
+<section id="om">
+    <h2>Om idrettsparken</h2>
+    <p>Stranda Idrettspark er et sentralt og lett tilgjengelig uteområde i Halden, tilrettelagt for fysisk aktivitet og trening for alle aldersgrupper. Området benyttes aktivt av både skoler, idrettslag og privatpersoner. Idrettsparken inneholder ulike treningsapparater som kan brukes både til organisert undervisning og egenorganisert trening.</p>
+    <br>
+    <p>Les mere :</p>
+    <p><a target="_blank" href="https://www.halden.kommune.no/aktuelt/stranda-trimpark-er-na-apen-for-alle.24203.aspx">Halden kommune | Stranda trimpark</a></p>
+</section>
+
+<!-- ---------- FOOTER ---------- -->
+<!-- Bunntekst med kontaktinformasjon, adresser og nyttige lenker -->
+<footer>
+<div>
+    <img src="bilder/HaldenKommune.jpg" alt="Halden kommunevåpen"
+    style="height:70px;"
+    >
+    <p style="font-size:20px;">Stranda Idrettspark</p>
+</div>
+<div>
+    <h4>Kontakt</h4>
+    <br>
+    <p>Epost: postmottak@halden.kommune.no</p>
+    <br>
+    <p>Telefon: 69 17 45 00</p>
+    <br>
+    <p><a style="text-decoration: underline;" target="_blank" href="https://www.halden.kommune.no/kontakt-oss/kontaktinformasjon/">Kontaktinformasjon</a></p>
+    <br>
+    <p><a style="text-decoration: underline;" target="_blank" href="https://www.halden.kommune.no/kontakt-oss/vakt-og-beredskap/">Vakt og beredskap</a></p>
+</div>
+<div>
+    <h4>Besøksadresse</h4>
+    <p>Rådhuset</p>
+    <p>Storgata 8</p>
+    <p>1771 Halden</p>
+    <br>
+    <h4>Postadresse</h4>
+    <p>Halden kommune</p>
+    <p>Postboks 150</p>
+    <p>1751 Halden</p>
+    <br>
+    <h4>Organisasjonsnummer</h4>
+    <p>959159092</p>
+</div>
+<div>
+    <h4>Ressurser</h4>
+    <br>
+    <p><a style="text-decoration: underline;" target="_blank" href="https://www.halden.kommune.no/for-media/">For media</a></p>
+    <br>
+    <p><a style="text-decoration: underline;" target="_blank" href="https://www.halden.kommune.no/tjenester/byen-og-kommunen/informasjon-om-halden/fakta-om-halden/">Fakta om kommunen</a></p>
+    <br>
+    <p><a style="text-decoration: underline;" target="_blank" href="https://www.halden.kommune.no/personvernerklaring/">Personværnerklæring</a></p>
+    <br>
+    <p><a style="text-decoration: underline;" target="_blank" href="https://www.halden.kommune.no/tilgjengelighetserklaring/">Tilgjengelighetserklæring</a></p>
+    <br>
+    <p><a style="text-decoration: underline;" target="_blank" href="https://www.halden.kommune.no/for-ansatte/">For ansatte</a></p>
+</div>
+</footer>
+
+<script>
+
+/* ---------- DROPDOWN ---------- */
+function toggleDropdown(){
+/* Viser eller skjuler dropdown-menyen ved å toggle CSS-klassen show */
+document.getElementById("dropdown").classList.toggle("show");
+}
+
+/* ---------- DARK MODE ---------- */
+function toggleDark(){
+/* Bytter tema ved å legge til/fjerne klassen dark på body */
+document.body.classList.toggle("dark");
+}
+
+/* ---------- SMOOTH SCROLL ---------- */
+/* Legger klikkhåndtering på navigasjonslenker for myk scrolling til seksjon */
+document.querySelectorAll(".nav-center a").forEach(anchor=>{
+anchor.addEventListener("click",function(e){
+/* Stopper standard hopp til anker slik at vi kan bruke smooth scroll */
+e.preventDefault();
+const target=document.querySelector(this.getAttribute("href"));
+window.scrollTo({
+top:target.offsetTop-70,
+behavior:"smooth"
+});
+});
+});
+
+/* ---------- SECTION ANIMATION ---------- */
+/* Henter alle section-elementer som skal animeres inn ved scrolling */
+const sections=document.querySelectorAll("section");
+/* Observer legger til klassen visible når seksjonen kommer inn i viewport */
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+},{threshold:0.2});
+sections.forEach(sec=>observer.observe(sec));
+
+/* ---------- SHOW POPUP ---------- */
+/* Holder styr på hvilket popup-kort som er aktivt akkurat nå */
+let currentPopupIndex = 1;
+
+function showPopup(togglePopupCardName){
+/* Leser valgt kort-id fra parameter og gjør om til tall */
+currentPopupIndex = Number(togglePopupCardName);
+if (!currentPopupIndex) {
+/* Fallback til første kort dersom verdien ikke er gyldig */
+currentPopupIndex = 1;
+}
+
+/* Henter alle popup-kort og antall kort */
+const popupCards = document.querySelectorAll(".popup-card");
+const totalPopupCards = popupCards.length;
+
+if (currentPopupIndex < 1) {
+/* Hvis vi går bak første kort, wrap til siste */
+currentPopupIndex = totalPopupCards;
+}
+if (currentPopupIndex > totalPopupCards) {
+/* Hvis vi går forbi siste kort, wrap til første */
+currentPopupIndex = 1;
+}
+
+/* Viser popup-container */
+const popup = document.querySelector(".popup");
+popup.style.display = "inline";
+/* requestAnimationFrame sikrer at overgangs-animasjon trigges riktig */
+requestAnimationFrame(() => {
+popup.classList.add("is-visible");
+});
+/* Deaktiverer alle kort før nytt kort aktiveres */
+popupCards.forEach(card => {
+card.classList.remove("active");
+});
+/* Aktiverer valgt kort */
+document.getElementById(String(currentPopupIndex)).classList.add("active");
+}
+
+function closePopup(){
+/* Fader popup ut ved å fjerne synlighetsklasse */
+const popup = document.querySelector(".popup");
+popup.classList.remove("is-visible");
+/* Skjuler popup helt etter at animasjonen er ferdig */
+setTimeout(() => {
+popup.style.display = "none";
+}, 200);
+}
+
+function showPreviousPopup(){
+/* Går ett steg bakover i popup-listen */
+showPopup(currentPopupIndex - 1);
+}
+
+function showNextPopup(){
+/* Går ett steg fremover i popup-listen */
+showPopup(currentPopupIndex + 1);
+}
+
+</script>
+
+</body>
+</html>

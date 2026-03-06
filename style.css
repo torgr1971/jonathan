@@ -1,0 +1,636 @@
+
+/* ---------- BASE ---------- */
+/* Nullstiller margin/padding og sikrer at bredde/høyde regnes forutsigbart */
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* div {} dette er for å peke på et html element av typen div */
+/* .klasseNavn1 {} dette for å peke på et html element med klassenavn 'klasseNavn1' */
+/* #elementId2 {} dette for å peke på et html element med id 'elementId2' */
+
+body{
+    /* CSS-variabel for sidebakgrunn i lyst tema */
+    --page-bg:#f4f6f9;
+    /* Standard skrift for hele siden */
+    font-family: "Segoe UI", Arial, sans-serif;
+    /* Bruker variabelen som bakgrunnsfarge */
+    background:var(--page-bg);
+    color:#1a1a1a;
+    /* Smooth scroll håndteres i JavaScript, derfor auto her */
+    scroll-behavior:auto;
+        /* Myk overgang når tema byttes */
+        transition:background 0.6s,color 0.6s;
+}
+
+body.dark{
+    /* Overstyrer bakgrunnsvariabel for mørkt tema */
+    --page-bg:#232428;
+    background:var(--page-bg);
+    color:#f2f2f2;
+}
+
+section{
+    /* Avstand rundt hver seksjon */
+    padding:120px 8%;
+    /* Starter skjult for inn-animasjon */
+    opacity:0;
+    transform:translateY(60px);
+        /* Definerer overgang for fade/slide inn */
+        transition:1.2s ease;
+}
+
+section.visible{
+    /* Aktiv tilstand når seksjonen er i viewport */
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+    /* Fester navbar øverst mens man scroller */
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    z-index:1000;
+}
+
+.nav-left img{
+    /* Fast logohøyde i navbar */
+    height:42px;
+}
+
+.nav-center{
+    /* Horisontal plassering av menylenker */
+    display:flex;
+    gap:40px;
+}
+
+.nav-center a{
+    /* Fjerner understrek og setter standard lenkefarge */
+    text-decoration:none;
+    color:#222;
+    font-weight:500;
+    position:relative;
+}
+
+.nav-center a:hover{
+    /* Fremhever menylenke ved hover */
+    color:#ff6b00;
+}
+
+.nav-right{
+    position:relative;
+}
+
+.burger{
+    /* Gjør burgerikonet tydelig klikkbart */
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* Dropdown */
+.dropdown{
+    /* Absolutt plassert meny under burgerknappen */
+    position:absolute;
+    top:60px;
+    right:0;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    min-width:180px;
+    /* Starter skjult til .show blir lagt til */
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-8px);
+        transition:opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+
+.dropdown.show{
+    /* Synlig tilstand for dropdown */
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+
+.dropdown select,
+.dropdown button{
+    /* Felles stil for kontroller i dropdown */
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ddd;
+    cursor:pointer;
+}
+
+.theme-toggle-btn{
+    /* Sentrerer ikon i dark mode-knappen */
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:18px;
+    line-height:1;
+}
+
+.theme-icon{
+    /* Symbolvennlig font for sol/måne-ikon */
+    font-family: "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+    color: inherit;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+    /* Stor toppseksjon med bilde og infokort */
+    height:85vh;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+}
+.hero-image{
+    /* Midtstiller hero-bakgrunn visuelt */
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:70%;
+    height:100%;
+    background: url("/bilder/FrontsideBilde.jpg");
+    /* Fyller området uten forvrengning */
+    background-size:cover;
+    background-position:center;
+    border-radius: 15px;
+}
+
+.hero-card{
+    /* Kort med tittel/undertittel over hero-bildet */
+    position:absolute;
+    bottom: -15px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:40%;
+    height:20%;
+
+    background:var(--page-bg);
+    padding:30px;
+
+    border-radius:18px;
+    text-align:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    z-index:5;
+}
+/* ---------- POPUP ---------- */
+.popup {
+    /* Overlegg-vindu som vises over resten av siden */
+    position:fixed;
+    top: 10%;
+    left: 10%;
+    width:80%;
+    height:80%;
+    background: white;
+    display:none;
+    z-index:2000;
+    border-radius: 35px;
+    border: solid 3px darkgrey;
+    overflow: visible;
+    /* Starter transparent for fade-in */
+    opacity: 0;
+    transform: scale(0.98);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.popup.is-visible{
+    /* Synlig popup-tilstand trigget av JavaScript */
+    opacity: 1;
+    transform: scale(1);
+}
+
+.popup-grid{
+    /* Layout for piler og innhold i popup */
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    align-items:center;
+    justify-content:center;
+    background-color: inherit;
+    border-radius: 35px;
+    position: relative;
+    height: 100%;
+}
+
+.popup-nav-btn,
+.popup .close{
+    /* Felles knappestil for navigasjon og lukkeknapp */
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid darkgrey;
+    background: white;
+    color: #1a1a1a;
+    font-size: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    z-index: 2002;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.popup-nav-btn{
+    /* Plasserer navigasjonsknappene vertikalt sentrert */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.popup-nav-icon{
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: 0;
+}
+
+.popup-nav-icon::before{
+    /* Tegner pilikon med border-linjer */
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-right: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    border-radius: 2px;
+    transform: translate(-2px, 11px) rotate(-45deg);
+}
+
+.popup-grid > .popup-nav-btn:first-child .popup-nav-icon::before{
+    /* Speilvender pilen for venstre-knappen */
+    transform: translate(2px, 11px) rotate(135deg);
+}
+
+.popup-grid > .popup-nav-btn:first-child{
+    left: -92px;
+}
+
+.popup-grid > .popup-nav-btn:last-child{
+    right: -92px;
+}
+
+.popup-nav-btn:hover{
+    background: #f3f3f3;
+}
+
+.popup .close:hover{
+    background: #f3f3f3;
+}
+
+.popup-nav-btn,
+.popup-nav-btn *{
+    cursor: pointer;
+}
+
+.popup-content {
+    /* Scrollbart område for kortinnhold */
+    background:inherit;
+    width: 100%;
+    height: 100%;
+    padding: 16px 90px 0;
+    overflow-y: auto;
+    border-radius: 35px;
+}
+
+.popup-title{
+    /* Tittelstil for hvert popup-kort */
+    font-size: 28px;
+    margin: 20px;
+    text-align: center;
+}
+
+.popup-card{
+    /* Ett kort per apparat, skjult som standard */
+    position: relative;
+    top: 0;
+    display: none;
+    opacity: 0;
+}
+
+.popup-card.active{
+    /* Aktivt kort vises med inn-animasjon */
+    display: block;
+        animation: popupCardIn 320ms ease;
+    opacity: 1;
+}
+
+@keyframes popupCardIn{
+    /* Enkel fade + liten bevegelse ved bytte av kort */
+    from{
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.popup-card img{
+    /* Sentrerer og skalerer hovedbildet i popup */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: min(35%, 420px);
+    height: 260px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.popup-divider{
+    /* Mellomtittel for underseksjoner (Beskrivelse/Hovedmuskel) */
+    font-size: 22px;
+    margin: 20px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.popup-text{
+    /* Brødtekst for treningsbeskrivelse */
+    font-size: 18px;
+    margin: 20px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.popup .close{
+    /* Overstyrer størrelse/plassering for lukkeknappen */
+    font-size: 0;
+    line-height: 1;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    transform: none;
+    margin-left: 0;
+    z-index: 2001;
+}
+
+.popup .close::before{
+    /* Tegner X-tegn inni lukkeknappen */
+    content: "\00D7";
+    font-size: 50px;
+    line-height: 1;
+    transform: translateY(-2px);
+}
+
+/* ---------- MUSCLE CARD ---------- */
+.popup-muscle-grid {
+    /* Rad-layout for muskelkort under hvert apparat */
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    margin-top: 10px;
+    justify-content: center;
+
+}
+
+.popup-muscle-card {
+    /* Kort for muskelillustrasjon + navn */
+    aspect-ratio: 1 / 1;
+    border: 2px solid darkgrey;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color:white;
+    display: flex;
+    flex-direction: column;
+    height: 260px;
+}
+
+.popup-muscle-card img {
+    /* Bildedel av muskelkortet */
+    width: 100%;
+    height: 80%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.popup-muscle-label {
+    /* Etikett nederst i muskelkort */
+    height: 20%;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 4px;
+    border-top: 1px solid #ddd;
+}
+
+.grid-buffer{
+    /* Tomt fleks-element for balansert spacing i første kort */
+    width: 10%;
+}
+
+/* ---------- GRID ---------- */
+.grid{
+    /* Generell grid for kort i seksjonene */
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:35px;
+    margin-top:50px;
+}
+
+#apparater .grid{
+    /* 3 kolonner for apparater */
+    grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+#ovelser .grid{
+    /* 2 kolonner for videoer */
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+#ovelser .card video{
+    /* Høyere videofelt i øvelseskort */
+    height:300px;
+}
+
+.card{
+    /* Felles stil for innholdskort */
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    /* Liten løfteeffekt ved hover */
+    transform:translateY(-8px);
+    background-color: lightgray;
+}
+
+.card img, .card video{
+    /* Medieområde i kort */
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    /* Tekstområde under bilde/video */
+    padding:20px;
+}
+
+#ovelser .card,
+#ovelser .card *{
+    /* Viser at hele kortet er interaktivt */
+    cursor: pointer;
+}
+
+#apparater .card,
+#apparater .card *{
+    /* Viser at apparatkort kan klikkes for popup */
+    cursor: pointer;
+}
+
+/* ---------- DARK MODE OVERRIDES ---------- */
+body.dark{
+    /* Basisfarger i mørk modus */
+    background:#232428;
+    color:#f2f2f2;
+}
+
+/* Alle hvite bokser */
+body.dark .card,
+body.dark .popup,
+body.dark .popup-muscle-card,
+body.dark footer{
+    /* Mørk bakgrunn på bokser/kort/footer */
+    background:#2b2d31;
+    color:#f2f2f2;
+}
+
+body.dark .hero-card{
+    /* Hero-kort følger tema-variabel */
+    background:var(--page-bg);
+    color:#f2f2f2;
+}
+
+body.dark .navbar,
+body.dark .nav-center a,
+body.dark .burger{
+    /* Beholder mørk tekst på lys navbar */
+    color:#222;
+}
+
+body.dark .navbar,
+body.dark .dropdown,
+body.dark .dropdown button,
+body.dark .dropdown select{
+    /* Navbar/dropdown holdes lyse også i dark mode */
+    background:white;
+    color:#222;
+    border-color:#ddd;
+}
+
+body.dark .popup-muscle-label{
+    /* Matcher etikett med mørkt kort */
+    background:#2b2d31;
+}
+
+/* Tekst */
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark p,
+body.dark a,
+body.dark .popup-text,
+body.dark .popup-divider,
+body.dark .popup-title,
+body.dark .popup-muscle-label{
+    /* Kontraststerk tekst i mørkt tema */
+    color:#f2f2f2;
+}
+
+/* Borders / outlines */
+body.dark .popup,
+body.dark .popup-muscle-card,
+body.dark .popup-nav-btn,
+body.dark .popup .close{
+    /* Lysere border for synlighet i mørk modus */
+    border-color:#c9cdd3;
+}
+
+body.dark .popup-nav-btn,
+body.dark .popup .close{
+    /* Mørk knapp med lys ikonfarge */
+    background:#2b2d31;
+    color:#f2f2f2;
+}
+
+/* Grid cards hover */
+body.dark .card:hover{
+    /* Mørkere hoverfarge i dark mode */
+    background:#222;
+}
+
+/* Footer links */
+body.dark footer a{
+    /* Standard linkfarge i footer, dark mode */
+    color:#ccc;
+}
+body.dark footer a:hover{
+    /* Hoverfarge for bedre synlig tilbakemelding */
+    color:#fff;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+    /* Footer med responsivt kolonneoppsett */
+    background:#0d2b45;
+    color:white;
+    padding:70px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+footer img{
+    /* Standard størrelse for logo i footer */
+    height:50px;
+    margin-bottom:15px;
+}
+
+footer a{
+    /* Footer-lenker uten understrek */
+    color:#ccc;
+    text-decoration:none;
+}
+
+footer a:hover{
+    /* Lysere link ved hover */
+    color:white;
+}
+
+#Video{
+    /* Roterer videoelement 90 grader */
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
